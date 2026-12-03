@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CarePredict AI | AIML Demo</title>
+<style>
+:root{--navy:#123047;--teal:#0e9f91;--mint:#e8f8f4;--ink:#203344;--muted:#647789;--line:#dce9e8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#f8fcfb;line-height:1.6}
+header{background:white;border-bottom:1px solid var(--line);padding:17px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+.logo{font-size:1.25rem;font-weight:800;color:var(--navy)}.logo span{color:var(--teal)}nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-weight:bold}
+.hero{padding:55px 6%;background:linear-gradient(120deg,#eefaf7,#f5f9ff)}.hero h1{color:var(--navy);font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:8px 0 15px}.hero h1 span{color:var(--teal)}.hero p{max-width:720px;color:var(--muted);font-size:1.05rem}
+.wrap{max-width:1050px;margin:40px auto;padding:0 20px}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 12px 35px #1230470c;margin-bottom:26px}
+h2{color:var(--navy);margin-top:0}.sub{color:var(--muted)}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.metric{background:#f2faf8;border:1px solid var(--line);padding:17px;border-radius:15px}.metric small{display:block;color:var(--muted);font-weight:bold}.metric strong{font-size:1.7rem;color:#087f75}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.9rem}th,td{padding:10px;border:1px solid var(--line);text-align:center}th{background:#eef8f6;color:var(--navy)}td:first-child,th:first-child{text-align:left}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}label{display:flex;align-items:center;gap:9px;padding:13px;border:1px solid var(--line);border-radius:12px;cursor:pointer}label:has(input:checked){background:var(--mint);border-color:var(--teal)}input{accent-color:var(--teal);width:17px;height:17px}
+button{background:var(--teal);color:white;border:0;border-radius:99px;padding:13px 22px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.result{display:none;margin-top:22px;border:1px solid #b7e6db;background:#f0fbf7;padding:20px;border-radius:15px}.result h3{color:#087f75;margin:0 0 8px}
+.warning{background:#fff8e8;border:1px solid #f0dfb2;border-radius:12px;padding:14px;margin-top:18px;color:#705b2b;font-size:.9rem}.tiny{font-size:.85rem;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:25px;font-size:.9rem}
+@media(max-width:760px){.metric-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:8px;font-size:.85rem}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}header{padding:14px 5%}.panel{padding:20px}}
+</style></head><body>
+<header><div class="logo">CarePredict<span> AI</span></div><nav><a href="#performance">Model performance</a><a href="#demo">Symptom demo</a></nav></header>
+<section class="hero"><div class="eyebrow">Artificial Intelligence + Machine Learning</div><h1>Explore symptoms.<br><span>Understand patterns.</span></h1><p>CarePredict AI is a classroom project demonstrating how a machine-learning classifier can group selected symptom combinations into broad, illustrative patterns.</p></section>
+<main class="wrap">
+<section class="panel" id="performance"><h2>Model performance dashboard</h2><p class="sub">Random Forest evaluation on a held-out test split from the included simulated dataset.</p>
+<div class="metric-grid">
+<div class="metric"><small>Accuracy</small><strong>{{ '%.1f'|format(metrics.accuracy * 100) }}%</strong></div>
+<div class="metric"><small>Macro precision</small><strong>{{ '%.1f'|format(metrics.precision * 100) }}%</strong></div>
+<div class="metric"><small>Macro recall</small><strong>{{ '%.1f'|format(metrics.recall * 100) }}%</strong></div>
+<div class="metric"><small>Macro F1-score</small><strong>{{ '%.1f'|format(metrics.f1 * 100) }}%</strong></div>
+</div>
+<p class="tiny">Training rows: {{ metrics.train_count }} · Test rows: {{ metrics.test_count }} · Split: 75% training / 25% testing · random_state = 42</p>
+<h3>Confusion matrix</h3><p class="tiny">Rows are actual classes; columns are predicted classes. Diagonal values are correct classifications.</p>
+<div class="table-wrap"><table><thead><tr><th>Actual \ Predicted</th>{% for name in class_names %}<th>{{ name }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in confusion_rows %}<tr><th>{{ row.label }}</th>{% for value in row.values %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+<h3>Per-class evaluation</h3><div class="table-wrap"><table><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Test samples</th></tr></thead><tbody>
+{% for row in class_report_rows %}<tr><td>{{ row.label }}</td><td>{{ '%.2f'|format(row.precision) }}</td><td>{{ '%.2f'|format(row.recall) }}</td><td>{{ '%.2f'|format(row.f1) }}</td><td>{{ row.support }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="warning"><strong>Interpretation:</strong> These metrics describe performance only on a small, simulated classroom dataset. They do not measure real-world or medical accuracy and must not be used to support diagnosis or treatment decisions.</div>
+</section>
+<section class="panel" id="demo"><h2>Interactive AIML symptom demo</h2><p class="sub">Select symptoms and click “Run ML demo”.</p>
+<form id="symptomForm"><div class="grid">{% for symptom in symptoms %}<label><input type="checkbox" name="symptom" value="{{ symptom }}"> {{ symptom.replace('_',' ').title() }}</label>{% endfor %}</div><button id="predictBtn" type="submit">Run ML demo</button></form>
+<div class="result" id="result" role="status"><h3>Model output</h3><strong id="prediction"></strong><p id="selected"></p><div class="warning" id="notice"></div></div>
+<div class="warning"><strong>Important project limitation:</strong> The model is trained on simulated examples, not real patient records or clinically validated data. Its output is an illustrative symptom-pattern classification, not a disease diagnosis, medical advice, or reliable estimate of illness. Do not use it to make health decisions. For medical concerns, contact a qualified healthcare professional; seek urgent care for severe or emergency symptoms.</div>
+</section></main><footer>CarePredict AI · Student AIML demonstration · Simulated dataset</footer>
+<script>
+const form=document.getElementById('symptomForm'),btn=document.getElementById('predictBtn');
+form.addEventListener('submit',async e=>{e.preventDefault();const selected=[...form.querySelectorAll('input:checked')].map(x=>x.value);if(!selected.length){alert('Please select at least one symptom.');return;}btn.disabled=true;btn.textContent='Analysing…';try{const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symptoms:selected})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Prediction failed');document.getElementById('prediction').textContent=data.prediction;document.getElementById('selected').textContent='Selected symptoms: '+data.selected.map(s=>s.replaceAll('_',' ')).join(', ');document.getElementById('notice').textContent=data.notice;document.getElementById('result').style.display='block';}catch(err){alert(err.message);}finally{btn.disabled=false;btn.textContent='Run ML demo';}});
+</script></body></html>

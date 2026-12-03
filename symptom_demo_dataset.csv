@@ -1,0 +1,61 @@
+fever,cough,headache,fatigue,sore_throat,body_pain,sneezing,runny_nose,itchy_eyes,nausea,diarrhea,breathlessness,pattern_label
+1,1,0,1,0,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,0,1,1,0,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,1,1,1,0,0,0,0,0,0,0,0,Flu-like symptom pattern
+1,0,0,1,1,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,1,1,0,0,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,0,0,1,0,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,1,0,1,1,0,0,0,0,0,0,0,Flu-like symptom pattern
+1,0,1,0,0,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,1,1,0,0,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,0,0,1,1,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,1,1,1,0,1,0,0,0,0,0,0,Flu-like symptom pattern
+1,0,1,1,1,0,0,0,0,0,0,0,Flu-like symptom pattern
+0,1,0,0,1,0,1,1,0,0,0,0,Cold-like symptom pattern
+0,1,0,0,1,0,0,1,0,0,0,0,Cold-like symptom pattern
+0,0,0,0,1,0,1,1,0,0,0,0,Cold-like symptom pattern
+0,1,0,0,0,0,1,1,0,0,0,0,Cold-like symptom pattern
+0,0,0,0,1,0,1,1,0,0,0,0,Cold-like symptom pattern
+0,1,0,0,1,0,0,0,0,0,0,0,Cold-like symptom pattern
+0,1,0,1,0,0,0,1,0,0,0,0,Cold-like symptom pattern
+0,0,0,0,0,0,1,1,0,0,0,0,Cold-like symptom pattern
+0,1,0,0,1,0,1,0,0,0,0,0,Cold-like symptom pattern
+0,0,0,0,1,0,0,1,0,0,0,0,Cold-like symptom pattern
+0,1,0,0,1,0,1,0,0,0,0,0,Cold-like symptom pattern
+0,1,0,1,0,0,1,1,0,0,0,0,Cold-like symptom pattern
+0,0,0,0,0,0,1,1,1,0,0,0,Allergy-like symptom pattern
+0,0,0,0,0,0,1,0,1,0,0,0,Allergy-like symptom pattern
+0,0,0,0,0,0,0,1,1,0,0,0,Allergy-like symptom pattern
+0,0,0,0,0,0,1,1,0,0,0,0,Allergy-like symptom pattern
+0,1,0,0,0,0,1,0,1,0,0,0,Allergy-like symptom pattern
+0,1,0,0,0,0,1,1,1,0,0,0,Allergy-like symptom pattern
+0,0,0,1,0,0,0,1,1,0,0,0,Allergy-like symptom pattern
+0,0,0,0,1,0,1,0,1,0,0,0,Allergy-like symptom pattern
+0,0,1,0,0,0,1,1,1,0,0,0,Allergy-like symptom pattern
+0,0,0,0,0,0,0,1,1,0,0,0,Allergy-like symptom pattern
+0,1,0,0,0,0,1,0,1,0,0,0,Allergy-like symptom pattern
+0,0,0,1,0,0,1,1,0,0,0,0,Allergy-like symptom pattern
+0,0,0,1,0,0,0,0,0,1,1,0,Digestive symptom pattern
+0,0,1,0,0,0,0,0,0,1,1,0,Digestive symptom pattern
+0,0,0,0,0,0,0,0,0,1,1,0,Digestive symptom pattern
+1,0,0,0,0,0,0,0,0,1,1,0,Digestive symptom pattern
+0,0,0,0,0,1,0,0,0,1,1,0,Digestive symptom pattern
+0,0,0,1,0,0,0,0,0,1,0,0,Digestive symptom pattern
+1,0,0,1,0,0,0,0,0,0,1,0,Digestive symptom pattern
+0,0,1,0,0,0,0,0,0,1,0,0,Digestive symptom pattern
+0,0,0,0,0,1,0,0,0,0,1,0,Digestive symptom pattern
+0,0,0,0,0,1,0,0,0,1,1,0,Digestive symptom pattern
+0,1,0,0,0,0,0,0,0,1,1,0,Digestive symptom pattern
+0,0,1,1,0,0,0,0,0,0,1,0,Digestive symptom pattern
+0,0,1,1,0,0,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+0,0,0,1,0,1,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+0,0,1,0,1,0,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+0,1,1,0,0,0,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+1,0,0,0,0,0,0,0,0,1,0,0,Mixed / non-specific symptom pattern
+0,0,1,0,0,1,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+0,0,0,1,1,0,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+0,1,0,1,0,0,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+0,0,1,0,0,0,0,1,0,0,0,0,Mixed / non-specific symptom pattern
+1,0,1,0,0,0,0,0,0,0,0,0,Mixed / non-specific symptom pattern
+0,0,0,1,0,0,0,0,0,1,0,0,Mixed / non-specific symptom pattern
+0,0,0,0,1,1,0,0,0,0,0,0,Mixed / non-specific symptom pattern
