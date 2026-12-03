@@ -27,7 +27,14 @@ button{background:var(--teal);color:white;border:0;border-radius:99px;padding:13
     margin-top: 20px;
 }
 </style></head><body>
-<header><div class="logo">CarePredict<span> AI</span></div><nav><a href="#performance">Model performance</a><a href="#demo">Symptom demo</a></nav></header>
+<header>
+<div class="logo">CarePredict<span> AI</span></div>
+<nav>
+<a href="#performance">Model performance</a>
+<a href="#demo">Symptom demo</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
 <section class="hero"><div class="eyebrow">Artificial Intelligence + Machine Learning</div><h1>Explore symptoms.<br><span>Understand patterns.</span></h1><p>CarePredict AI is a classroom project demonstrating how a machine-learning classifier can group selected symptom combinations into broad, illustrative patterns.</p></section>
 
 </section>
@@ -56,7 +63,13 @@ button{background:var(--teal);color:white;border:0;border-radius:99px;padding:13
 <form id="symptomForm"><div class="grid">{% for symptom in symptoms %}<label><input type="checkbox" name="symptom" value="{{ symptom }}"> {{ symptom.replace('_',' ').title() }}</label>{% endfor %}</div><button id="predictBtn" type="submit">Run ML demo</button></form>
 <div class="result" id="result" role="status"><h3>Model output</h3><strong id="prediction"></strong><p id="selected"></p><div class="warning" id="notice"></div></div>
 <div class="warning"><strong>Important project limitation:</strong> The model is trained on simulated examples, not real patient records or clinically validated data. Its output is an illustrative symptom-pattern classification, not a disease diagnosis, medical advice, or reliable estimate of illness. Do not use it to make health decisions. For medical concerns, contact a qualified healthcare professional; seek urgent care for severe or emergency symptoms.</div>
-</section></main><footer>CarePredict AI · Student AIML demonstration · Simulated dataset</footer>
+</section><section class="panel" id="contact">
+<h2>Contact Us</h2>
+<p class="sub">Let's connect! Feel free to reach out for queries, feedback, or collaboration opportunities.</p>
+<p><strong>Project:</strong> CarePredict AI</p>
+<p><strong>Developer:</strong> Vamshi</p>
+  <p><strong>Email:</strong> <a href="mailto:vamshiallam@gmail.com"</a></p>
+</section><main><footer>CarePredict AI · Student AIML demonstration · Simulated dataset</footer>
 <script>
 const form=document.getElementById('symptomForm'),btn=document.getElementById('predictBtn');
 form.addEventListener('submit',async e=>{e.preventDefault();const selected=[...form.querySelectorAll('input:checked')].map(x=>x.value);if(!selected.length){alert('Please select at least one symptom.');return;}btn.disabled=true;btn.textContent='Analysing…';try{const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symptoms:selected})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Prediction failed');document.getElementById('prediction').textContent=data.prediction;document.getElementById('selected').textContent='Selected symptoms: '+data.selected.map(s=>s.replaceAll('_',' ')).join(', ');document.getElementById('notice').textContent=data.notice;document.getElementById('result').style.display='block';}catch(err){alert(err.message);}finally{btn.disabled=false;btn.textContent='Run ML demo';}});
