@@ -16,10 +16,25 @@ button{background:var(--teal);color:white;border:0;border-radius:99px;padding:13
 .warning{background:#fff8e8;border:1px solid #f0dfb2;border-radius:12px;padding:14px;margin-top:18px;color:#705b2b;font-size:.9rem}.tiny{font-size:.85rem;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:25px;font-size:.9rem}
 @media(max-width:760px){.metric-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:8px;font-size:.85rem}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}header{padding:14px 5%}.panel{padding:20px}}
+  .cta-button {
+    display: inline-block;
+    background: #08a99a;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+}
 </style></head><body>
 <header><div class="logo">CarePredict<span> AI</span></div><nav><a href="#performance">Model performance</a><a href="#demo">Symptom demo</a></nav></header>
 <section class="hero"><div class="eyebrow">Artificial Intelligence + Machine Learning</div><h1>Explore symptoms.<br><span>Understand patterns.</span></h1><p>CarePredict AI is a classroom project demonstrating how a machine-learning classifier can group selected symptom combinations into broad, illustrative patterns.</p></section>
-<main class="wrap">
+
+</section>
+<div style="text-align:center; margin:25px 0;">
+  <a href="#demo" class="cta-button">Try CarePredict AI</a>
+</div>
+ <main class="wrap">
 <section class="panel" id="performance"><h2>Model performance dashboard</h2><p class="sub">Random Forest evaluation on a held-out test split from the included simulated dataset.</p>
 <div class="metric-grid">
 <div class="metric"><small>Accuracy</small><strong>{{ '%.1f'|format(metrics.accuracy * 100) }}%</strong></div>
